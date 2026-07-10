@@ -794,6 +794,28 @@ public final class VideoDetailFragment
         binding.detailControlsOpenInBrowser.setOnClickListener(this);
         binding.detailControlsStartSleepTimer.setOnClickListener(this);
         binding.detailControlsCastPipepipe.setOnClickListener(this);
+        // Sonos: taps go through the queue player (a single video = 1-item queue), so the
+        // next tap can offer appending. Live streams can't be queued; long-press replays to
+        // the last speaker instantly — both use the plain path. Kept as one self-contained
+        // block (fully qualified names) to keep the upstream-rebase conflict surface small.
+        binding.detailControlsPlayOnSonos.setOnClickListener(v -> {
+            if (currentInfo == null) {
+                return;
+            }
+            if (org.schabi.newpipe.util.StreamTypeUtil.isLiveStream(
+                    currentInfo.getStreamType())) {
+                org.schabi.newpipe.util.sonos.SonosPlayer.play(activity, currentInfo, false, null);
+            } else {
+                org.schabi.newpipe.util.sonos.SonosQueuePlayer.playOrEnqueue(activity, currentInfo);
+            }
+        });
+        binding.detailControlsPlayOnSonos.setOnLongClickListener(v -> {
+            if (isLoading.get() || currentInfo == null) {
+                return false;
+            }
+            org.schabi.newpipe.util.sonos.SonosPlayer.play(activity, currentInfo, true, null);
+            return true;
+        });
         if (DEBUG) {
             binding.detailControlsCrashThePlayer.setOnClickListener(
                     v -> VideoDetailPlayerCrasher.onCrashThePlayer(
