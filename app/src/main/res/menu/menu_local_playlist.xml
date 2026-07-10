@@ -53,5 +53,9 @@
         android:title="@string/add_to_home_screen"
         android:visible="false"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_item_play_on_sonos"
+        android:title="@string/sonos_play_playlist"
+        app:showAsAction="never" />
 
 </menu>
