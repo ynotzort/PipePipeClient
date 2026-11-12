@@ -14,7 +14,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.extractor.stream.StreamInfo;
-import org.schabi.newpipe.player.playqueue.PlayQueueItem;
+import org.schabi.newpipe.player.mediaitem.PlayerMediaItem;
 import org.schabi.newpipe.util.ExtractorHelper;
 
 import java.util.ArrayList;
@@ -92,9 +92,9 @@ public final class SonosQueuePlayer {
     }
 
     /** Plays a PipePipe play queue (local/remote playlist fragments). */
-    public static void play(final Activity activity, final List<PlayQueueItem> queueItems) {
+    public static void play(final Activity activity, final List<PlayerMediaItem> queueItems) {
         final List<Item> items = new ArrayList<>(queueItems.size());
-        for (final PlayQueueItem queueItem : queueItems) {
+        for (final PlayerMediaItem queueItem : queueItems) {
             items.add(new StreamItem(queueItem));
         }
         playItems(activity, items, null);
@@ -190,8 +190,8 @@ public final class SonosQueuePlayer {
                 info.getName(), info.getDuration()));
     }
 
-    /** Same, from a long-press context menu's {@link PlayQueueItem}. */
-    public static void playOrEnqueue(final Activity activity, final PlayQueueItem queueItem) {
+    /** Same, from a long-press context menu's {@link PlayerMediaItem}. */
+    public static void playOrEnqueue(final Activity activity, final PlayerMediaItem queueItem) {
         playOrEnqueueItem(activity, new StreamItem(queueItem));
     }
 
@@ -256,7 +256,7 @@ public final class SonosQueuePlayer {
         private final String title;
         private final long durationSeconds;
 
-        StreamItem(final PlayQueueItem queueItem) {
+        StreamItem(final PlayerMediaItem queueItem) {
             this(queueItem.getServiceId(), queueItem.getUrl(),
                     queueItem.getTitle(), queueItem.getDuration());
         }

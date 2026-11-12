@@ -395,7 +395,9 @@ public final class SonosPlayer {
                                 HlsDownloadStreamHelper
                                         .buildResourceManifestUrls(stream, null),
                                 HlsDownloadStreamHelper
-                                        .buildResourceIsUrls(stream, null));
+                                        .buildResourceIsUrls(stream, null),
+                                HlsDownloadStreamHelper
+                                        .buildResourceRequestHeaders(stream, null));
                     });
             if (!quiet) {
                 Toast.makeText(appContext, R.string.sonos_downloading, Toast.LENGTH_LONG)
