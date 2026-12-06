@@ -62,22 +62,18 @@ jobs:
         working-directory: PipePipeClient
         run: ./gradlew assembleDebug
 
-      # Filenames carry the version, so uploads accumulate instead of replacing.
-      # Wipe the old assets first; `|| true` covers the first run (no release yet).
-      - name: Drop stale APKs from rolling release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view sonos-latest --repo ${{ github.repository }} --json assets -q '.assets[].name' |
-            xargs -r -n1 -I{} gh release delete-asset sonos-latest '{}' -y --repo ${{ github.repository }} || true
-
-      - name: Release (rolling sonos-latest)
+      # One release per build: the run number makes the tag unique, and
+      # target_commitish pins the new tag to the built commit (the default is
+      # the repo's default branch, which is not `sonos`).
+      - name: Release (one per build)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: sonos-latest
-          name: Sonos build (latest)
+          tag_name: sonos-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: "Sonos build #${{ github.run_number }}"
           prerelease: true
+          generate_release_notes: true
           body: |
-            Rolling build of the `sonos` branch (${{ github.sha }}).
+            Build of the `sonos` branch (${{ github.sha }}).
             Debug-signed — intended for personal sideloading.
           files: PipePipeClient/app/build/outputs/apk/debug/*arm64-v8a*.apk
